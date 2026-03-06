@@ -1,0 +1,86 @@
+# Variant Pathogenicity Classifier Configuration (TEST VERSION)
+# This file configures the ML model for variant classification
+
+# Data paths and versioning
+data:
+  # Version control (for reproducibility)
+  version: "v1"  # Fixed version for TEST - ensures reproducible results
+  auto_update: false  # Set to true only when you want to download new versions
+  
+  # Data file paths (version-specific)
+  clinvar: "data/raw/clinvar/clinvar_2024-01-15.vcf.gz"  # Fixed snapshot date
+  clinvar_version: "2024-01-15"  # ClinVar release date
+  gnomad: "data/raw/gnomad/gnomad_v3.1.2_chr1-5.vcf.gz"  # Specific release
+  gnomad_version: "v3.1.2"  # gnomAD release version
+  
+  # Output paths
+  features_output: "data/features/variant_features.parquet"
+  processed_output: "data/processed/variants_processed.csv"
+  
+  # Conservation track paths (optional - download with scripts/download_conservation_tracks.sh)
+  phylop_bigwig: "data/raw/conservation/phyloP100way.hg38.bw"
+  phastcons_bigwig: "data/raw/conservation/phastCons100way.hg38.bw"
+  
+  # Data manifest (will be auto-generated)
+  manifest: "data/raw/data_manifest.yaml"  # Documents all data versions used
+
+# Feature extraction settings
+features:
+  # Conservation scores
+  conservation:
+    phylop: true
+    phastcons: true
+    gerp: false  # Optional
+  
+  # Population frequencies
+  population:
+    gnomad_exomes: true
+    gnomad_genomes: true
+    thousand_genomes: true
+  
+  # Functional annotations
+  functional:
+    cadd: false  # Optional (requires separate download)
+    sift: true
+    polyphen: true
+  
+  # Regulatory annotations
+  regulatory:
+    encode: true
+    fantom: false  # Optional
+
+# Model settings
+model:
+  name: "xgb_classifier"  # Options: xgb_classifier, random_forest, lightgbm
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 42
+  
+  # Hyperparameters (TEST VERSION - basic settings)
+  xgb:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+# Evaluation metrics
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+    - "pr_auc"
+  
+  # Explainability settings
+  shap:
+    enabled: true
+    n_samples: 100  # Number of samples for SHAP analysis (reduce for faster computation)
+
+# Output directories
+output:
+  model_dir: "models/"
+  results_dir: "results/"
+  plots_dir: "results/plots/"

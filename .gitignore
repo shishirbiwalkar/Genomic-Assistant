@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# Data files (large datasets - do not commit)
+data/raw/*
+data/processed/*
+data/features/*
+data/qc_results/*
+# But keep directory structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/features/.gitkeep
+!data/qc_results/.gitkeep
+
+# Model outputs
+models/*.pkl
+models/*.h5
+models/*.pt
+*.joblib
+
+# Snakemake
+.snakemake/
+snakemake-tmp-*/
+
+# Nextflow
+.nextflow/
+work/
+*.nextflow.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# HPC outputs
+slurm-*.out
+*.e
+*.o

@@ -1,0 +1,4 @@
+task_id	hash	native_id	process	tag	name	status	exit	module	container	cpus	time	disk	memory	attempt	submit	start	complete	duration	realtime	queue	%cpu	%mem	rss	vmem	peak_rss	peak_vmem	rchar	wchar	syscr	syscw	read_bytes	write_bytes	vol_ctxt	inv_ctxt	env
+1	c9/b752f5	29604	MULTIQC	multiqc	MULTIQC (multiqc)	FAILED	127	-	-	1	30m	-	4 GB	1	2026-01-21 01:05:31.551	2026-01-21 01:05:31.561	2026-01-21 01:05:32.461	910ms	900ms	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+2	f2/6cda17	29619	MULTIQC	multiqc	MULTIQC (multiqc)	FAILED	127	-	-	1	30m	-	4 GB	2	2026-01-21 01:05:32.476	2026-01-21 01:05:32.500	2026-01-21 01:05:32.500	24ms	0ms	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+3	d3/103c1a	29634	MULTIQC	multiqc	MULTIQC (multiqc)	FAILED	127	-	-	1	30m	-	4 GB	3	2026-01-21 01:05:32.505	2026-01-21 01:05:32.523	2026-01-21 01:05:32.523	18ms	0ms	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-

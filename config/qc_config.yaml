@@ -1,0 +1,51 @@
+# QC Pipeline Configuration (TEST VERSION)
+# This file configures the NGS Quality Control pipeline
+
+# Input/Output paths
+input:
+  fastq_dir: "data/raw/fastq"
+  bam_dir: "data/raw/bam"
+  output_dir: "data/qc_results"
+
+# QC Parameters
+qc:
+  # FastQC settings
+  fastqc:
+    threads: 4
+    kmers: true
+    adapters: true
+  
+  # Coverage analysis
+  coverage:
+    min_coverage: 10
+    target_coverage: 30
+    coverage_uniformity_threshold: 0.8
+  
+  # Quality thresholds
+  quality_thresholds:
+    min_mean_quality: 20
+    min_percent_q30: 75
+    min_read_length: 50
+  
+  # Contamination detection
+  contamination:
+    enabled: true
+    method: "verifyBamID"  # Alternative: "FastQScreen"
+  
+  # Duplicate detection
+  duplicates:
+    enabled: true
+    max_duplicate_rate: 0.3
+
+# HPC settings (for Indiana University HPC)
+hpc:
+  cluster: "slurm"
+  partition: "standard"
+  time: "02:00:00"
+  memory: "8G"
+  cores: 4
+
+# Resource limits
+resources:
+  max_memory_gb: 32
+  max_time_hours: 24

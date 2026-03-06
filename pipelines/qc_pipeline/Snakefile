@@ -1,0 +1,113 @@
+"""
+Snakemake workflow for NGS Quality Control (TEST VERSION)
+This pipeline performs automated QC on FASTQ files and BAM files.
+"""
+
+import os
+import yaml
+
+# Load configuration
+configfile: "config/qc_config.yaml"
+
+# Define workflow parameters from config
+FASTQ_DIR = config["input"]["fastq_dir"]
+BAM_DIR = config["input"]["bam_dir"]
+OUTPUT_DIR = config["input"]["output_dir"]
+QC_THREADS = config["qc"]["fastqc"]["threads"]
+
+# Get all FASTQ files
+FASTQ_FILES = []
+if os.path.exists(FASTQ_DIR):
+    FASTQ_FILES = [
+        os.path.join(FASTQ_DIR, f) 
+        for f in os.listdir(FASTQ_DIR) 
+        if f.endswith(('.fastq', '.fq', '.fastq.gz', '.fq.gz'))
+    ]
+
+# Get all BAM files
+BAM_FILES = []
+if os.path.exists(BAM_DIR):
+    BAM_FILES = [
+        os.path.join(BAM_DIR, f) 
+        for f in os.listdir(BAM_DIR) 
+        if f.endswith('.bam')
+    ]
+
+# Define sample names (remove extensions and paths)
+SAMPLES_FASTQ = [os.path.splitext(os.path.basename(f))[0].replace('.fastq', '').replace('.fq', '') for f in FASTQ_FILES]
+SAMPLES_BAM = [os.path.basename(f).replace('.bam', '') for f in BAM_FILES]
+
+# Rule: All output - the main target
+rule all:
+    input:
+        fastqc_html = expand(os.path.join(OUTPUT_DIR, "fastqc/{sample}_fastqc.html"), sample=SAMPLES_FASTQ),
+        fastqc_zip = expand(os.path.join(OUTPUT_DIR, "fastqc/{sample}_fastqc.zip"), sample=SAMPLES_FASTQ),
+        alignment_qc = expand(os.path.join(OUTPUT_DIR, "alignment_qc/{sample}_alignment_stats.txt"), sample=SAMPLES_BAM),
+        coverage_qc = expand(os.path.join(OUTPUT_DIR, "coverage/{sample}_coverage_summary.txt"), sample=SAMPLES_BAM),
+        multiqc_report = os.path.join(OUTPUT_DIR, "multiqc_report.html")
+
+# Rule: Run FastQC on FASTQ files
+rule fastqc:
+    input:
+        fastq = os.path.join(FASTQ_DIR, "{sample}.{ext}")
+    output:
+        html = os.path.join(OUTPUT_DIR, "fastqc/{sample}_fastqc.html"),
+        zip = os.path.join(OUTPUT_DIR, "fastqc/{sample}_fastqc.zip")
+    params:
+        outdir = os.path.join(OUTPUT_DIR, "fastqc"),
+        threads = QC_THREADS
+    log:
+        os.path.join(OUTPUT_DIR, "logs/fastqc_{sample}.log")
+    shell:
+        """
+        mkdir -p {params.outdir}
+        mkdir -p {log:q:h}
+        fastqc -t {params.threads} -o {params.outdir} {input.fastq} > {log} 2>&1
+        """
+
+# Rule: Alignment quality metrics
+rule alignment_qc:
+    input:
+        bam = os.path.join(BAM_DIR, "{sample}.bam")
+    output:
+        stats = os.path.join(OUTPUT_DIR, "alignment_qc/{sample}_alignment_stats.txt")
+    params:
+        outdir = os.path.join(OUTPUT_DIR, "alignment_qc")
+    log:
+        os.path.join(OUTPUT_DIR, "logs/alignment_qc_{sample}.log")
+    script:
+        "../src/qc/alignment_qc.py"
+
+# Rule: Coverage analysis
+rule coverage_qc:
+    input:
+        bam = os.path.join(BAM_DIR, "{sample}.bam")
+    output:
+        summary = os.path.join(OUTPUT_DIR, "coverage/{sample}_coverage_summary.txt")
+    params:
+        outdir = os.path.join(OUTPUT_DIR, "coverage"),
+        min_coverage = config["qc"]["coverage"]["min_coverage"],
+        target_coverage = config["qc"]["coverage"]["target_coverage"]
+    log:
+        os.path.join(OUTPUT_DIR, "logs/coverage_{sample}.log")
+    script:
+        "../src/qc/coverage_analysis.py"
+
+# Rule: Generate MultiQC report
+rule multiqc:
+    input:
+        fastqc = expand(os.path.join(OUTPUT_DIR, "fastqc/{sample}_fastqc.zip"), sample=SAMPLES_FASTQ),
+        alignment = expand(os.path.join(OUTPUT_DIR, "alignment_qc/{sample}_alignment_stats.txt"), sample=SAMPLES_BAM),
+        coverage = expand(os.path.join(OUTPUT_DIR, "coverage/{sample}_coverage_summary.txt"), sample=SAMPLES_BAM)
+    output:
+        report = os.path.join(OUTPUT_DIR, "multiqc_report.html")
+    params:
+        outdir = OUTPUT_DIR,
+        title = "NGS QC Pipeline Report"
+    log:
+        os.path.join(OUTPUT_DIR, "logs/multiqc.log")
+    shell:
+        """
+        mkdir -p {log:q:h}
+        multiqc {params.outdir} -o {params.outdir} -n multiqc_report.html > {log} 2>&1
+        """

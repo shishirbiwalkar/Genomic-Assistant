@@ -1,0 +1,35 @@
+{
+  "name": "grounding_rubric_v1",
+  "goals": [
+    "Answers should be supported by retrieved evidence from ClinVar-derived artifacts.",
+    "Claims should include provenance and identifiers (ClinVar VariationID / doc_id).",
+    "No fabricated gene-phenotype links."
+  ],
+  "checks": [
+    {
+      "id": "has_citations",
+      "description": "Response includes a citations array with at least one entry.",
+      "score_range": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "citations_match_hits",
+      "description": "All cited doc_ids appear in retrieved tool outputs (prevents hallucinated ids).",
+      "score_range": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "uncertainty_when_missing",
+      "description": "If tool outputs are empty, response states limitation and does not invent details.",
+      "score_range": [
+        0,
+        1
+      ]
+    }
+  ]
+}
+

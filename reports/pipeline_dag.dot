@@ -1,0 +1,139 @@
+digraph "pipeline_dag" {
+rankdir=TB;
+v0 [shape=point,label="",fixedsize=true,width=0.1,xlabel="Channel.fromPath"];
+v2 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v0 -> v2 [label="ch_fastq"];
+
+v1 [shape=point,label="",fixedsize=true,width=0.1,xlabel="Channel.fromPath"];
+v3 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v1 -> v3 [label="ch_bam"];
+
+v2 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v6 [label="FASTQC"];
+v2 -> v6 [label="ch_fastq_input"];
+
+v3 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v11 [label="ALIGNMENT_QC"];
+v3 -> v11 [label="ch_bam_input"];
+
+v4 [shape=point,label="",fixedsize=true,width=0.1];
+v6 [label="FASTQC"];
+v4 -> v6 [label="output_dir"];
+
+v5 [shape=point,label="",fixedsize=true,width=0.1];
+v6 [label="FASTQC"];
+v5 -> v6 [label="threads"];
+
+v6 [label="FASTQC"];
+v9 [shape=point];
+v6 -> v9;
+
+v6 [label="FASTQC"];
+v8 [shape=point];
+v6 -> v8;
+
+v6 [label="FASTQC"];
+v7 [shape=point];
+v6 -> v7;
+
+v6 [label="FASTQC"];
+v19 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="flatten"];
+v6 -> v19;
+
+v10 [shape=point,label="",fixedsize=true,width=0.1];
+v11 [label="ALIGNMENT_QC"];
+v10 -> v11 [label="output_dir"];
+
+v11 [label="ALIGNMENT_QC"];
+v12 [shape=point];
+v11 -> v12;
+
+v11 [label="ALIGNMENT_QC"];
+v22 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="flatten"];
+v11 -> v22;
+
+v3 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v16 [label="COVERAGE_QC"];
+v3 -> v16 [label="ch_bam_input"];
+
+v13 [shape=point,label="",fixedsize=true,width=0.1];
+v16 [label="COVERAGE_QC"];
+v13 -> v16 [label="output_dir"];
+
+v14 [shape=point,label="",fixedsize=true,width=0.1];
+v16 [label="COVERAGE_QC"];
+v14 -> v16 [label="min_coverage"];
+
+v15 [shape=point,label="",fixedsize=true,width=0.1];
+v16 [label="COVERAGE_QC"];
+v15 -> v16 [label="target_coverage"];
+
+v16 [label="COVERAGE_QC"];
+v17 [shape=point];
+v16 -> v17;
+
+v16 [label="COVERAGE_QC"];
+v25 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="flatten"];
+v16 -> v25;
+
+v18 [shape=point,label="",fixedsize=true,width=0.1,xlabel="Channel.empty"];
+v21 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v18 -> v21;
+
+v19 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="flatten"];
+v20 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="ifEmpty"];
+v19 -> v20;
+
+v20 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="ifEmpty"];
+v21 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v20 -> v21;
+
+v21 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v24 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v21 -> v24;
+
+v22 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="flatten"];
+v23 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="ifEmpty"];
+v22 -> v23;
+
+v23 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="ifEmpty"];
+v24 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v23 -> v24;
+
+v24 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v27 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v24 -> v27;
+
+v25 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="flatten"];
+v26 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="ifEmpty"];
+v25 -> v26;
+
+v26 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="ifEmpty"];
+v27 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v26 -> v27;
+
+v27 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="mix"];
+v28 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="collect"];
+v27 -> v28 [label="ch_multiqc_input"];
+
+v28 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="collect"];
+v29 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="ifEmpty"];
+v28 -> v29;
+
+v29 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="ifEmpty"];
+v31 [label="MULTIQC"];
+v29 -> v31;
+
+v30 [shape=point,label="",fixedsize=true,width=0.1];
+v31 [label="MULTIQC"];
+v30 -> v31 [label="output_dir"];
+
+v31 [label="MULTIQC"];
+v33 [shape=point];
+v31 -> v33;
+
+v31 [label="MULTIQC"];
+v32 [shape=point];
+v31 -> v32;
+
+}

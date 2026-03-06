@@ -1,0 +1,4 @@
+{"id":"q1","query":"Find ClinVar entries related to BRCA1 breast cancer pathogenic variants.","tools_expected":["search_clinvar"],"notes":"Should retrieve BRCA1 + breast cancer phenotypes and cite doc_ids."}
+{"id":"q2","query":"What phenotypes are most associated with CFTR in the ClinVar network?","tools_expected":["gene_disease_associations"],"notes":"Should call gene_disease_associations and report top phenotypes with provenance."}
+{"id":"q3","query":"Search ClinVar for 'Long QT syndrome KCNQ1' and summarize evidence without fabricating.","tools_expected":["search_clinvar"],"notes":"Should ground summary in retrieved hits and include citations."}
+

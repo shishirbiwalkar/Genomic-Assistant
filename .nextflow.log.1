@@ -1,0 +1,227 @@
+Jan-21 01:09:48.032 [main] DEBUG nextflow.cli.Launcher - $> nextflow run pipelines/qc_pipeline/main.nf --config_file config/qc_config.yaml -profile standard -with-dag reports/pipeline_dag.svg -with-report reports/execution_report.html -with-trace reports/execution_trace.txt -with-timeline reports/execution_timeline.html -resume
+Jan-21 01:09:48.065 [main] DEBUG nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.10.2
+Jan-21 01:09:48.076 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/Users/shishirbiwalkar/.nextflow/plugins; core-plugins: nf-amazon@3.4.2,nf-azure@1.20.2,nf-cloudcache@0.5.0,nf-codecommit@0.5.0,nf-console@1.3.0,nf-google@1.23.3,nf-k8s@1.2.2,nf-tower@1.17.3,nf-wave@1.16.1
+Jan-21 01:09:48.092 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Jan-21 01:09:48.093 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Jan-21 01:09:48.094 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
+Jan-21 01:09:48.101 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+Jan-21 01:09:48.177 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Jan-21 01:09:48.189 [main] DEBUG nextflow.config.ConfigBuilder - Found config base: /Users/shishirbiwalkar/genomic-ai-project/pipelines/qc_pipeline/nextflow.config
+Jan-21 01:09:48.190 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /Users/shishirbiwalkar/genomic-ai-project/pipelines/qc_pipeline/nextflow.config
+Jan-21 01:09:48.200 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `standard`
+Jan-21 01:09:48.419 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Jan-21 01:09:48.420 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+Jan-21 01:09:48.427 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /Users/shishirbiwalkar/.nextflow/secrets/store.json
+Jan-21 01:09:48.428 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@10947c4e] - activable => nextflow.secret.LocalSecretsProvider@10947c4e
+Jan-21 01:09:48.428 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 from script declaration
+Jan-21 01:09:48.434 [main] DEBUG nextflow.cli.CmdRun - Launching `pipelines/qc_pipeline/main.nf` [romantic_gutenberg] DSL2 - revision: e00de1c281
+Jan-21 01:09:48.455 [main] DEBUG nextflow.Session - Session UUID: f2bd850e-8e6a-4dce-ba02-ef5e5f525f89
+Jan-21 01:09:48.455 [main] DEBUG nextflow.Session - Run name: romantic_gutenberg
+Jan-21 01:09:48.455 [main] DEBUG nextflow.Session - Executor pool size: 10
+Jan-21 01:09:48.458 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Jan-21 01:09:48.460 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=30; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Jan-21 01:09:48.474 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 25.10.2 build 10555
+  Created: 28-11-2025 19:24 UTC (14:24 EDT)
+  System: Mac OS X 26.1
+  Runtime: Groovy 4.0.28 on OpenJDK 64-Bit Server VM 21.0.6+9-b895.97
+  Encoding: UTF-8 (UTF-8)
+  Process: 30037@SHISHIRs-MacBook-Air.local [127.0.0.1]
+  CPUs: 10 - Mem: 16 GB (113.5 MB) - Swap: 1 GB (641.1 MB)
+Jan-21 01:09:48.481 [main] DEBUG nextflow.Session - Work-dir: /Users/shishirbiwalkar/genomic-ai-project/work [Mac OS X]
+Jan-21 01:09:48.481 [main] DEBUG nextflow.Session - Script base path does not exist or is not a directory: /Users/shishirbiwalkar/genomic-ai-project/pipelines/qc_pipeline/bin
+Jan-21 01:09:48.485 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Jan-21 01:09:48.489 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Jan-21 01:09:48.489 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+Jan-21 01:09:48.513 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Jan-21 01:09:48.516 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 11; maxThreads: 1000
+Jan-21 01:09:48.554 [main] DEBUG nextflow.Session - Session start
+Jan-21 01:09:48.557 [main] DEBUG nextflow.Session - Report file already exists: reports/execution_report.html -- enable the 'report.overwrite' option in your config file to overwrite existing files
+nextflow.exception.AbortOperationException: Report file already exists: reports/execution_report.html -- enable the 'report.overwrite' option in your config file to overwrite existing files
+	at nextflow.trace.ReportObserver.onFlowCreate(ReportObserver.groovy:119)
+	at nextflow.Session$_notifyFlowCreate_lambda34.doCall(Session.groovy:1107)
+	at nextflow.Session.notifyEvent(Session.groovy:1151)
+	at nextflow.Session.notifyFlowCreate(Session.groovy:1107)
+	at nextflow.Session.start(Session.groovy:596)
+	at nextflow.script.ScriptRunner.execute(ScriptRunner.groovy:133)
+	at nextflow.cli.CmdRun.run(CmdRun.groovy:429)
+	at nextflow.cli.Launcher.run(Launcher.groovy:515)
+	at nextflow.cli.Launcher.main(Launcher.groovy:675)
+Jan-21 01:09:48.558 [main] DEBUG nextflow.Session - Timeline file already exists: reports/execution_timeline.html -- enable the 'timeline.overwrite' option in your config file to overwrite existing files
+nextflow.exception.AbortOperationException: Timeline file already exists: reports/execution_timeline.html -- enable the 'timeline.overwrite' option in your config file to overwrite existing files
+	at nextflow.trace.TimelineObserver.onFlowCreate(TimelineObserver.groovy:80)
+	at nextflow.Session$_notifyFlowCreate_lambda34.doCall(Session.groovy:1107)
+	at nextflow.Session.notifyEvent(Session.groovy:1151)
+	at nextflow.Session.notifyFlowCreate(Session.groovy:1107)
+	at nextflow.Session.start(Session.groovy:596)
+	at nextflow.script.ScriptRunner.execute(ScriptRunner.groovy:133)
+	at nextflow.cli.CmdRun.run(CmdRun.groovy:429)
+	at nextflow.cli.Launcher.run(Launcher.groovy:515)
+	at nextflow.cli.Launcher.main(Launcher.groovy:675)
+Jan-21 01:09:48.558 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow started -- trace file: reports/execution_trace.txt
+Jan-21 01:09:48.558 [main] DEBUG nextflow.Session - Trace file already exists: reports/execution_trace.txt -- enable the 'trace.overwrite' option in your config file to overwrite existing files
+nextflow.exception.AbortOperationException: Trace file already exists: reports/execution_trace.txt -- enable the 'trace.overwrite' option in your config file to overwrite existing files
+	at nextflow.trace.TraceHelper.newFileWriter(TraceHelper.groovy:67)
+	at nextflow.trace.TraceFileObserver.onFlowCreate(TraceFileObserver.groovy:174)
+	at nextflow.Session$_notifyFlowCreate_lambda34.doCall(Session.groovy:1107)
+	at nextflow.Session.notifyEvent(Session.groovy:1151)
+	at nextflow.Session.notifyFlowCreate(Session.groovy:1107)
+	at nextflow.Session.start(Session.groovy:596)
+	at nextflow.script.ScriptRunner.execute(ScriptRunner.groovy:133)
+	at nextflow.cli.CmdRun.run(CmdRun.groovy:429)
+	at nextflow.cli.Launcher.run(Launcher.groovy:515)
+	at nextflow.cli.Launcher.main(Launcher.groovy:675)
+Caused by: java.nio.file.FileAlreadyExistsException: reports/execution_trace.txt
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:94)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)
+	at java.base/java.nio.file.spi.FileSystemProvider.newOutputStream(FileSystemProvider.java:482)
+	at java.base/java.nio.file.Files.newOutputStream(Files.java:228)
+	at java.base/java.nio.file.Files.newBufferedWriter(Files.java:3001)
+	at nextflow.trace.TraceHelper.newFileWriter(TraceHelper.groovy:64)
+	... 9 common frames omitted
+Jan-21 01:09:48.660 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Jan-21 01:09:48.856 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:FASTQC` matches process FASTQC
+Jan-21 01:09:48.861 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Jan-21 01:09:48.861 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Jan-21 01:09:48.864 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+Jan-21 01:09:48.867 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=10; memory=16 GB; capacity=10; pollInterval=100ms; dumpInterval=5m
+Jan-21 01:09:48.868 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+Jan-21 01:09:48.876 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'FASTQC': maxForks=0; fair=false; array=0
+Jan-21 01:09:48.886 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:ALIGNMENT_QC` matches process ALIGNMENT_QC
+Jan-21 01:09:48.887 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Jan-21 01:09:48.887 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Jan-21 01:09:48.888 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ALIGNMENT_QC': maxForks=0; fair=false; array=0
+Jan-21 01:09:48.889 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:COVERAGE_QC` matches process COVERAGE_QC
+Jan-21 01:09:48.890 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Jan-21 01:09:48.890 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Jan-21 01:09:48.891 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'COVERAGE_QC': maxForks=0; fair=false; array=0
+Jan-21 01:09:48.902 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:MULTIQC` matches process MULTIQC
+Jan-21 01:09:48.902 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Jan-21 01:09:48.902 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Jan-21 01:09:48.903 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'MULTIQC': maxForks=0; fair=false; array=0
+Jan-21 01:09:48.904 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: FASTQC, ALIGNMENT_QC, MULTIQC, COVERAGE_QC
+Jan-21 01:09:48.905 [main] DEBUG nextflow.Session - Igniting dataflow network (7)
+Jan-21 01:09:48.907 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > FASTQC
+Jan-21 01:09:48.907 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ALIGNMENT_QC
+Jan-21 01:09:48.908 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > COVERAGE_QC
+Jan-21 01:09:48.908 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > MULTIQC
+Jan-21 01:09:48.908 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_e84ea1843e237e91: /Users/shishirbiwalkar/genomic-ai-project/pipelines/qc_pipeline/main.nf
+  Script_52e275f28132844d: /Users/shishirbiwalkar/genomic-ai-project/pipelines/qc_pipeline/modules/fastqc.nf
+  Script_565509a8ab00b409: /Users/shishirbiwalkar/genomic-ai-project/pipelines/qc_pipeline/modules/multiqc.nf
+  Script_a4c067d18f296a2b: /Users/shishirbiwalkar/genomic-ai-project/pipelines/qc_pipeline/modules/alignment_qc.nf
+  Script_a90d861366c202f6: /Users/shishirbiwalkar/genomic-ai-project/pipelines/qc_pipeline/modules/coverage_qc.nf
+Jan-21 01:09:48.908 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Jan-21 01:09:48.908 [main] DEBUG nextflow.Session - Session await
+Jan-21 01:09:48.908 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: data/raw/fastq/; pattern: *.{fastq,fq,fastq.gz,fq.gz}; options: [checkIfExists:false]
+Jan-21 01:09:48.908 [PathVisitor-2] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: data/raw/bam/; pattern: *.bam; options: [checkIfExists:false]
+Jan-21 01:09:48.910 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - No such file or directory: data/raw/fastq/ -- Skipping visit
+Jan-21 01:09:48.910 [PathVisitor-2] DEBUG nextflow.file.PathVisitor - No such file or directory: data/raw/bam/ -- Skipping visit
+Jan-21 01:09:48.950 [Task submitter] WARN  n.executor.BashWrapperBuilder - Task runtime metrics are not reported when using macOS without a container engine
+Jan-21 01:09:48.955 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Jan-21 01:09:48.956 [Task submitter] INFO  nextflow.Session - [9b/a3cbab] Submitted process > MULTIQC (multiqc)
+Jan-21 01:09:48.992 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 1; name: MULTIQC (multiqc); status: COMPLETED; exit: 0; error: -; workDir: /Users/shishirbiwalkar/genomic-ai-project/work/9b/a3cbab087c133779af23596177884e]
+Jan-21 01:09:48.992 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=30; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Jan-21 01:09:49.002 [TaskFinalizer-1] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=30; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Jan-21 01:09:49.003 [main] DEBUG nextflow.Session - Session await > all processes finished
+Jan-21 01:09:49.013 [TaskFinalizer-1] DEBUG nextflow.Session - Cannot invoke "groovyx.gpars.agent.Agent.send(Object)" because "this.writer" is null
+java.lang.NullPointerException: Cannot invoke "groovyx.gpars.agent.Agent.send(Object)" because "this.writer" is null
+	at nextflow.trace.TraceFileObserver.onTaskComplete(TraceFileObserver.groovy:219)
+	at nextflow.Session$_notifyTaskComplete_lambda28.doCall(Session.groovy:1077)
+	at nextflow.Session.notifyEvent(Session.groovy:1151)
+	at nextflow.Session.notifyTaskComplete(Session.groovy:1077)
+	at nextflow.processor.TaskPollingMonitor.finalizeTask(TaskPollingMonitor.groovy:749)
+	at nextflow.processor.TaskPollingMonitor.safeFinalizeTask(TaskPollingMonitor.groovy:736)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+	at groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1339)
+	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1094)
+	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+	at org.codehaus.groovy.runtime.InvokerHelper.invokePogoMethod(InvokerHelper.java:645)
+	at org.codehaus.groovy.runtime.InvokerHelper.invokeMethod(InvokerHelper.java:628)
+	at org.codehaus.groovy.runtime.InvokerHelper.invokeMethodSafe(InvokerHelper.java:82)
+	at nextflow.processor.TaskPollingMonitor$_checkTaskStatus_lambda8.doCall(TaskPollingMonitor.groovy:726)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Jan-21 01:09:49.096 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+Jan-21 01:09:49.096 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Jan-21 01:09:49.097 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'TaskFinalizer' shutdown completed (hard=false)
+Jan-21 01:09:49.097 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
+Jan-21 01:09:49.100 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=1; failedCount=0; ignoredCount=0; cachedCount=0; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=8ms; failedDuration=0ms; cachedDuration=0ms;loadCpus=0; loadMemory=0; peakRunning=1; peakCpus=1; peakMemory=4 GB; ]
+Jan-21 01:09:49.205 [main] WARN  nextflow.dag.GraphvizRenderer - Graphviz is required to render the execution DAG in the given format -- See http://www.graphviz.org for more info.
+Jan-21 01:09:49.206 [main] DEBUG nextflow.trace.ReportObserver - Workflow completed -- rendering execution report
+Jan-21 01:09:49.688 [main] WARN  nextflow.trace.ReportObserver - Failed to render execution report -- see the log file for details
+nextflow.exception.AbortOperationException: Report file already exists: reports/execution_report.html -- enable the 'report.overwrite' option in your config file to overwrite existing files
+	at nextflow.trace.TraceHelper.newFileWriter(TraceHelper.groovy:67)
+	at nextflow.trace.ReportObserver.renderHtml(ReportObserver.groovy:243)
+	at nextflow.trace.ReportObserver.onFlowComplete(ReportObserver.groovy:129)
+	at nextflow.Session$_notifyFlowComplete_lambda39.doCall(Session.groovy:1121)
+	at nextflow.Session.notifyEvent(Session.groovy:1151)
+	at nextflow.Session.notifyFlowComplete(Session.groovy:1121)
+	at nextflow.Session.shutdown0(Session.groovy:779)
+	at nextflow.Session.destroy(Session.groovy:724)
+	at nextflow.script.ScriptRunner.shutdown(ScriptRunner.groovy:263)
+	at nextflow.script.ScriptRunner.execute(ScriptRunner.groovy:147)
+	at nextflow.cli.CmdRun.run(CmdRun.groovy:429)
+	at nextflow.cli.Launcher.run(Launcher.groovy:515)
+	at nextflow.cli.Launcher.main(Launcher.groovy:675)
+Caused by: java.nio.file.FileAlreadyExistsException: reports/execution_report.html
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:94)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)
+	at java.base/java.nio.file.spi.FileSystemProvider.newOutputStream(FileSystemProvider.java:482)
+	at java.base/java.nio.file.Files.newOutputStream(Files.java:228)
+	at java.base/java.nio.file.Files.newBufferedWriter(Files.java:3001)
+	at nextflow.trace.TraceHelper.newFileWriter(TraceHelper.groovy:64)
+	... 12 common frames omitted
+Jan-21 01:09:49.688 [main] DEBUG nextflow.trace.TimelineObserver - Workflow completed -- rendering execution timeline
+Jan-21 01:09:49.734 [main] WARN  nextflow.trace.TimelineObserver - Failed to render execution timeline -- see the log file for details
+nextflow.exception.AbortOperationException: Timeline file already exists: reports/execution_timeline.html -- enable the 'timeline.overwrite' option in your config file to overwrite existing files
+	at nextflow.trace.TraceHelper.newFileWriter(TraceHelper.groovy:67)
+	at nextflow.trace.TimelineObserver.renderHtml(TimelineObserver.groovy:164)
+	at nextflow.trace.TimelineObserver.onFlowComplete(TimelineObserver.groovy:91)
+	at nextflow.Session$_notifyFlowComplete_lambda39.doCall(Session.groovy:1121)
+	at nextflow.Session.notifyEvent(Session.groovy:1151)
+	at nextflow.Session.notifyFlowComplete(Session.groovy:1121)
+	at nextflow.Session.shutdown0(Session.groovy:779)
+	at nextflow.Session.destroy(Session.groovy:724)
+	at nextflow.script.ScriptRunner.shutdown(ScriptRunner.groovy:263)
+	at nextflow.script.ScriptRunner.execute(ScriptRunner.groovy:147)
+	at nextflow.cli.CmdRun.run(CmdRun.groovy:429)
+	at nextflow.cli.Launcher.run(Launcher.groovy:515)
+	at nextflow.cli.Launcher.main(Launcher.groovy:675)
+Caused by: java.nio.file.FileAlreadyExistsException: reports/execution_timeline.html
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:94)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261)
+	at java.base/java.nio.file.spi.FileSystemProvider.newOutputStream(FileSystemProvider.java:482)
+	at java.base/java.nio.file.Files.newOutputStream(Files.java:228)
+	at java.base/java.nio.file.Files.newBufferedWriter(Files.java:3001)
+	at nextflow.trace.TraceHelper.newFileWriter(TraceHelper.groovy:64)
+	... 12 common frames omitted
+Jan-21 01:09:49.735 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow completed -- saving trace file
+Jan-21 01:09:49.735 [main] DEBUG nextflow.Session - Cannot invoke "groovyx.gpars.agent.Agent.await()" because "this.writer" is null
+java.lang.NullPointerException: Cannot invoke "groovyx.gpars.agent.Agent.await()" because "this.writer" is null
+	at nextflow.trace.TraceFileObserver.onFlowComplete(TraceFileObserver.groovy:189)
+	at nextflow.Session$_notifyFlowComplete_lambda39.doCall(Session.groovy:1121)
+	at nextflow.Session.notifyEvent(Session.groovy:1151)
+	at nextflow.Session.notifyFlowComplete(Session.groovy:1121)
+	at nextflow.Session.shutdown0(Session.groovy:779)
+	at nextflow.Session.destroy(Session.groovy:724)
+	at nextflow.script.ScriptRunner.shutdown(ScriptRunner.groovy:263)
+	at nextflow.script.ScriptRunner.execute(ScriptRunner.groovy:147)
+	at nextflow.cli.CmdRun.run(CmdRun.groovy:429)
+	at nextflow.cli.Launcher.run(Launcher.groovy:515)
+	at nextflow.cli.Launcher.main(Launcher.groovy:675)
+Jan-21 01:09:49.738 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Jan-21 01:09:49.745 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
+Jan-21 01:09:49.745 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye

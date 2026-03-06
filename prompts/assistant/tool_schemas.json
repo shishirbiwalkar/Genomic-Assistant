@@ -1,0 +1,47 @@
+[
+  {
+    "name": "search_clinvar",
+    "description": "Hybrid retrieval over ClinVar variant_summary-derived documents (BM25 baseline). Use to ground answers with ClinVar provenance.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search query (gene, phenotype, variant, etc.)"
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 5
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "gene_disease_associations",
+    "description": "Return top gene-phenotype associations scored from ClinVar co-occurrence/correlation network.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "gene": {
+          "type": "string",
+          "description": "HGNC gene symbol, e.g., BRCA1"
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 10
+        }
+      },
+      "required": [
+        "gene"
+      ]
+    }
+  }
+]
+
