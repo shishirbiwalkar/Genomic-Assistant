@@ -4,7 +4,7 @@ A comprehensive AI-powered genomics analysis project combining:
 - **Automated NGS Quality Control** (Option 2) - Built with Snakemake/Nextflow
 - **AI-Powered Variant Pathogenicity Classifier** (Option 1) - ML-based variant interpretation
 
-## 🎯 Project Goals
+## Project Goals
 
 This project addresses two critical pain points in genomics/bioinformatics:
 
@@ -14,10 +14,10 @@ This project addresses two critical pain points in genomics/bioinformatics:
 ## 📋 Current Status: TEST VERSION
 
 This is a working prototype with test-level pipelines:
-- ✅ Project structure and environments
-- ✅ QC Pipelines (Snakemake + Nextflow)
-- ✅ Variant data collection and feature extraction
-- ✅ ML classifier (XGBoost test version)
+- Project structure and environments
+- QC Pipelines (Snakemake + Nextflow)
+- Variant data collection and feature extraction
+- ML classifier (XGBoost test version)
 
 ## 📁 Project Structure
 
@@ -33,7 +33,7 @@ genomic-ai-project/
 └── docs/             # Documentation
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Step 1: Install Dependencies
 
@@ -63,7 +63,7 @@ cd genomic-ai-project
    multiqc --version
    ```
 
-### Quick Run (pipeline → features → model)
+###Quick Run (pipeline → features → model)
 ```bash
 # 1) QC (Snakemake example)
 snakemake --snakefile pipelines/qc_pipeline/Snakefile --configfile config/qc_config.yaml --cores 4
@@ -81,27 +81,27 @@ python src/features/feature_extractor.py \
 python src/models/train_classifier.py --config config/model_config.yaml
 ```
 
-### Step 2: Configure Paths
+###Step 2: Configure Paths
 
 Edit configuration files in `config/`:
 - `qc_config.yaml` - QC pipeline settings
 - `model_config.yaml` - Model training settings
 
-## 📊 Data Sources
+##Data Sources
 
 - **ClinVar**: Variant pathogenicity labels
 - **gnomAD**: Population allele frequencies  
 - **SRA/ENA**: Public NGS datasets for QC
 - **ENCODE**: Functional annotations
 
-## 🔧 Technologies
+##Technologies
 
 - **Workflows**: Snakemake, Nextflow
 - **ML**: scikit-learn, XGBoost
 - **Genomics**: pysam, pyvcf
 - **HPC**: Indiana University HPC ready
 
-## 🧠 GenomicAI Assistant (RAG + Correlation Networks)
+##GenomicAI Assistant (RAG + Correlation Networks)
 
 This repo also contains a **tech-savvy, product-oriented assistant layer** that turns real genomics datasets into:
 - **Novel co-occurrence/correlation insights** (gene–phenotype network scored with NPMI/PMI/phi)
@@ -133,6 +133,6 @@ python scripts/assistant/demo_agent.py "What phenotypes are most associated with
 - `evals/`: golden sets + rubrics
 - `reports/evals/`: eval outputs (generated)
 
-## 👤 Author
+## Author
 
-Your Name
+Shishir Biwalkar
